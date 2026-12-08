@@ -4,6 +4,12 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [0.1.1] - 2026-12-08
+
+### Changed
+
+- `dmstr/openapi-json-schema-bundle` may be `^0.5 || ^0.6`. The bundle uses only the `JsonSchema` attribute and `JsonSchemaProviderInterface`, which 0.6 did not change; unit and integration suites pass on 0.5.0 and 0.6.1. Hosts on 0.6 (e.g. next to `dmstr/api-configuration-bundle` 0.9) can install the bundle now.
+
 ## [0.1.0] - 2026-11-25
 
 Initial public release.
