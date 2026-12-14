@@ -42,7 +42,7 @@ Then run the migrations, see [Migrations](#migrations).
 
 ## Configuration
 
-The bundle prepends its Doctrine mapping (mapping name and alias `DmstrMcpEndpoint`, prefix `Dmstr\McpEndpoint\Entity`), its API Platform mapping path and its migrations path (namespace `Dmstr\McpEndpoint\Migrations`). The application provides the MCP server, the route, the firewall and a voter.
+The bundle prepends its Doctrine mapping (mapping name and alias `DmstrMcpEndpoint`, prefix `Dmstr\McpEndpoint\Entity`) and its migrations path (namespace `Dmstr\McpEndpoint\Migrations`). It sets no `api_platform.mapping.paths`: API Platform finds the resource in the bundle's `src/Entity` like in every registered bundle, and the application's default resource directories stay active unless the application sets `mapping.paths` itself. The application provides the MCP server, the route, the firewall and a voter.
 
 ### Server and bundle options
 
@@ -168,6 +168,31 @@ php bin/console mcp-endpoint:seed docs --tools=search_documents,get_document --m
 Options: `--name` (default: the slug), `--description` (default: a generic text that tells the client to treat tool results as untrusted data), `--tools=<csv>`, `--read-only=true|false` (default true), `--required-permission` (default `mcpendpoint:endpoint:use`), `--scope=<key>:<csv>` (repeatable), `--scope-collections=<csv>` (shortcut for `--scope=collections:<csv>`), `--max-k`, `--hybrid=true|false`, `--hybrid-weight`, `--disabled`.
 
 The options describe the whole endpoint: an option left out takes its default, also for an existing endpoint. The command validates before it writes (same rules as the API, scope references resolved to ids), creates a missing endpoint, updates a differing one in place and leaves an equal one alone (no flush). Running it again with the same arguments changes nothing, so it is safe in setup scripts.
+
+## List, show and delete commands
+
+Together with the seed command (create and update) every operation of the resource has a console twin:
+
+| Command | REST operation |
+| --- | --- |
+| `mcp-endpoint:list` | `GET /api/admin/mcp_endpoints` |
+| `mcp-endpoint:show <slug>` | `GET /api/admin/mcp_endpoints/{id}` |
+| `mcp-endpoint:seed <slug>` | `POST /api/admin/mcp_endpoints`, `PATCH /api/admin/mcp_endpoints/{id}` |
+| `mcp-endpoint:delete <slug>` | `DELETE /api/admin/mcp_endpoints/{id}` |
+
+```bash
+php bin/console mcp-endpoint:list
+php bin/console mcp-endpoint:list --enabled=false --format=json
+php bin/console mcp-endpoint:show docs --format=json
+php bin/console mcp-endpoint:delete docs
+```
+
+- `mcp-endpoint:list` lists every endpoint ordered by slug, as the collection does, without pagination. `--enabled=true|false` filters like the collection's `enabled` filter. The table is an overview (slug, name, enabled, readOnly, requiredPermission, tools, id).
+- `mcp-endpoint:show <slug>` shows every field of one endpoint as a table.
+- `--format=table|json` (default `table`) of both: `json` prints the fields of the REST representation (see [The resource](#the-resource), plus `id`, `createdAt` and `updatedAt`) without the JSON-LD keys; `list` prints a JSON list.
+- `mcp-endpoint:delete <slug>` deletes the endpoint the way the REST delete does (remove and flush through the EntityManager), so a registered Gedmo loggable listener writes the same `remove` entry to the audit log. There is no confirmation prompt.
+
+Like the seed command, these commands check no permission: whoever runs the console is trusted. `show` and `delete` end with exit code 1 and an error message for an unknown slug.
 
 ## Scope
 

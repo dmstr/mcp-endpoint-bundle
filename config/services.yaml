@@ -69,6 +69,21 @@ services:
             $validator: '@validator'
         tags: ['console.command']
 
+    # Console twins of the read and delete operations of the admin resource
+    # (#[AsCommand]).
+    Dmstr\McpEndpoint\Command\EndpointListCommand:
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+        tags: ['console.command']
+    Dmstr\McpEndpoint\Command\EndpointShowCommand:
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+        tags: ['console.command']
+    Dmstr\McpEndpoint\Command\EndpointDeleteCommand:
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+        tags: ['console.command']
+
     # --- Request-time enforcement --------------------------------------------
     # Server-specific services (controller, session store decorator) are
     # registered in McpEndpointBundle::loadExtension() from the option

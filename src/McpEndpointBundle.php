@@ -87,11 +87,10 @@ final class McpEndpointBundle extends AbstractBundle
             ],
         ]);
 
-        $builder->prependExtensionConfig('api_platform', [
-            'mapping' => [
-                'paths' => [__DIR__.'/Entity'],
-            ],
-        ]);
+        // No `api_platform.mapping.paths`: API Platform maps `src/Entity` of
+        // every registered bundle by itself, and a non-empty list would turn
+        // off the application's default resource directories
+        // (`src/ApiResource`, `src/Entity`, `config/api_platform`).
 
         $builder->prependExtensionConfig('doctrine_migrations', [
             'migrations_paths' => [

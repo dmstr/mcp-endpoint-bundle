@@ -48,8 +48,9 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  *   itself never connects, so tests without the `database` group run
  *   without a server.
  * - API Platform with its MCP layer and the test-only MCP tools of
- *   {@see \Dmstr\McpEndpoint\Tests\Fixtures\TestTools} (mapping path
- *   `tests/Fixtures/Tool`), the test scope resolver of `test_items`
+ *   {@see \Dmstr\McpEndpoint\Tests\Fixtures\Tool\TestTools} (mapping path
+ *   `tests/Fixtures/Tool`; the bundle's entity is found by API Platform in
+ *   the bundle's `src/Entity`), the test scope resolver of `test_items`
  *   ({@see TestItemsScopeResolver}, tagged by autoconfiguration).
  * - One symfony/mcp-bundle server {@see self::MCP_SERVER} with the HTTP
  *   transport, the `file` session store and literal DNS rebinding lists
@@ -77,7 +78,13 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  * - {@see self::ENV_WITH_VOTER}: everything above;
  * - {@see self::ENV_NO_VOTER}: no custom voter at all;
  * - {@see self::ENV_NO_CALL_GUARD}: the bundle option `call_guard` off;
- * - {@see self::ENV_PAGING}: `pagination_limit` 1 on the MCP server.
+ * - {@see self::ENV_PAGING}: `pagination_limit` 1 on the MCP server;
+ * - {@see self::ENV_HOST_APP}: a host application that relies on API
+ *   Platform's default resource directories: the project directory is
+ *   `tests/Fixtures/HostApp` with its own resource in `src/ApiResource`
+ *   ({@see \Dmstr\McpEndpoint\Tests\Fixtures\HostApp\src\ApiResource\HostNote}),
+ *   and `api_platform.mapping.paths` is not set (so the test-only MCP
+ *   tools are not mapped).
  *
  * Cache and logs live under the system temp directory, one directory per
  * variant, so a test run leaves no files in the repository.
@@ -90,6 +97,7 @@ final class TestKernel extends Kernel implements CompilerPassInterface
     public const string ENV_NO_VOTER = 'test_no_voter';
     public const string ENV_NO_CALL_GUARD = 'test_no_call_guard';
     public const string ENV_PAGING = 'test_paging';
+    public const string ENV_HOST_APP = 'test_host_app';
 
     public const string API_PREFIX = '/api';
     public const string MCP_SERVER = 'endpoints';
@@ -128,6 +136,10 @@ final class TestKernel extends Kernel implements CompilerPassInterface
 
     public function getProjectDir(): string
     {
+        if (self::ENV_HOST_APP === $this->environment) {
+            return \dirname(__DIR__).'/Fixtures/HostApp';
+        }
+
         return \dirname(__DIR__, 2);
     }
 
@@ -263,7 +275,7 @@ final class TestKernel extends Kernel implements CompilerPassInterface
             ],
         ]);
 
-        $container->extension('api_platform', [
+        $apiPlatform = [
             'title' => 'mcp-endpoint-bundle tests',
             'formats' => [
                 'jsonld' => ['application/ld+json'],
@@ -281,11 +293,16 @@ final class TestKernel extends Kernel implements CompilerPassInterface
             'enable_swagger_ui' => false,
             'enable_re_doc' => false,
             'mcp' => ['format' => 'json'],
-            // The test-only MCP tools; the bundle prepends its entity path.
-            'mapping' => [
+        ];
+        if (self::ENV_HOST_APP !== $this->environment) {
+            // The test-only MCP tools live outside API Platform's default
+            // directories. The bundle's entity needs no path here: API
+            // Platform maps `src/Entity` of every registered bundle.
+            $apiPlatform['mapping'] = [
                 'paths' => [\dirname(__DIR__).'/Fixtures/Tool'],
-            ],
-        ]);
+            ];
+        }
+        $container->extension('api_platform', $apiPlatform);
 
         $container->extension('mcp', [
             'servers' => [
