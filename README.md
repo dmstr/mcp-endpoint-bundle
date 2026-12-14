@@ -42,7 +42,7 @@ Then run the migrations, see [Migrations](#migrations).
 
 ## Configuration
 
-The bundle prepends its Doctrine mapping (mapping name and alias `DmstrMcpEndpoint`, prefix `Dmstr\McpEndpoint\Entity`), its API Platform mapping path and its migrations path (namespace `Dmstr\McpEndpoint\Migrations`). The application provides the MCP server, the route, the firewall and a voter.
+The bundle prepends its Doctrine mapping (mapping name and alias `DmstrMcpEndpoint`, prefix `Dmstr\McpEndpoint\Entity`) and its migrations path (namespace `Dmstr\McpEndpoint\Migrations`). It sets no `api_platform.mapping.paths`: API Platform finds the resource in the bundle's `src/Entity` like in every registered bundle, and the application's default resource directories stay active unless the application sets `mapping.paths` itself. The application provides the MCP server, the route, the firewall and a voter.
 
 ### Server and bundle options
 

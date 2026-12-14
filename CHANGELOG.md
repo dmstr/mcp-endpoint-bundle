@@ -10,6 +10,10 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 
 - Console twins of the remaining operations of `/api/admin/mcp_endpoints`, next to `mcp-endpoint:seed` (create and update): `mcp-endpoint:list` (the collection, ordered by slug, option `--enabled=true|false` like the `enabled` filter), `mcp-endpoint:show <slug>` (the item) and `mcp-endpoint:delete <slug>` (the delete). `list` and `show` print a table or, with `--format=json`, the fields of the REST representation without the JSON-LD keys. `delete` removes the entity through the EntityManager like the REST delete, so the audit log gets the same `remove` entry. An unknown slug ends `show` and `delete` with exit code 1.
 
+### Fixed
+
+- The bundle no longer prepends its entity directory to `api_platform.mapping.paths`. API Platform scans the application's default resource directories (`src/ApiResource`, `src/Entity`, `config/api_platform`) only while that list is empty, so in an application without its own `mapping.paths` every resource of the application disappeared from the router. API Platform maps `src/Entity` of every registered bundle by itself, so `/api/admin/mcp_endpoints` stays registered without the prepend.
+
 ## [0.1.1] - 2026-12-08
 
 ### Changed
