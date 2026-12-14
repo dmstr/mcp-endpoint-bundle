@@ -4,6 +4,12 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [Unreleased]
+
+### Added
+
+- Console twins of the remaining operations of `/api/admin/mcp_endpoints`, next to `mcp-endpoint:seed` (create and update): `mcp-endpoint:list` (the collection, ordered by slug, option `--enabled=true|false` like the `enabled` filter), `mcp-endpoint:show <slug>` (the item) and `mcp-endpoint:delete <slug>` (the delete). `list` and `show` print a table or, with `--format=json`, the fields of the REST representation without the JSON-LD keys. `delete` removes the entity through the EntityManager like the REST delete, so the audit log gets the same `remove` entry. An unknown slug ends `show` and `delete` with exit code 1.
+
 ## [0.1.1] - 2026-12-08
 
 ### Changed

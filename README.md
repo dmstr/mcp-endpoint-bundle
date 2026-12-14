@@ -169,6 +169,31 @@ Options: `--name` (default: the slug), `--description` (default: a generic text 
 
 The options describe the whole endpoint: an option left out takes its default, also for an existing endpoint. The command validates before it writes (same rules as the API, scope references resolved to ids), creates a missing endpoint, updates a differing one in place and leaves an equal one alone (no flush). Running it again with the same arguments changes nothing, so it is safe in setup scripts.
 
+## List, show and delete commands
+
+Together with the seed command (create and update) every operation of the resource has a console twin:
+
+| Command | REST operation |
+| --- | --- |
+| `mcp-endpoint:list` | `GET /api/admin/mcp_endpoints` |
+| `mcp-endpoint:show <slug>` | `GET /api/admin/mcp_endpoints/{id}` |
+| `mcp-endpoint:seed <slug>` | `POST /api/admin/mcp_endpoints`, `PATCH /api/admin/mcp_endpoints/{id}` |
+| `mcp-endpoint:delete <slug>` | `DELETE /api/admin/mcp_endpoints/{id}` |
+
+```bash
+php bin/console mcp-endpoint:list
+php bin/console mcp-endpoint:list --enabled=false --format=json
+php bin/console mcp-endpoint:show docs --format=json
+php bin/console mcp-endpoint:delete docs
+```
+
+- `mcp-endpoint:list` lists every endpoint ordered by slug, as the collection does, without pagination. `--enabled=true|false` filters like the collection's `enabled` filter. The table is an overview (slug, name, enabled, readOnly, requiredPermission, tools, id).
+- `mcp-endpoint:show <slug>` shows every field of one endpoint as a table.
+- `--format=table|json` (default `table`) of both: `json` prints the fields of the REST representation (see [The resource](#the-resource), plus `id`, `createdAt` and `updatedAt`) without the JSON-LD keys; `list` prints a JSON list.
+- `mcp-endpoint:delete <slug>` deletes the endpoint the way the REST delete does (remove and flush through the EntityManager), so a registered Gedmo loggable listener writes the same `remove` entry to the audit log. There is no confirmation prompt.
+
+Like the seed command, these commands check no permission: whoever runs the console is trusted. `show` and `delete` end with exit code 1 and an error message for an unknown slug.
+
 ## Scope
 
 A tool that only makes sense with a scope declares the scope key in its MCP `meta` (key `de.dmstr/scope`, constant `Dmstr\McpEndpoint\Tool\ToolInspector::SCOPE_META_KEY`):

@@ -23,8 +23,8 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  * Wiring of the bundle in the test kernel, without a database: the policy
  * alias of the application, the validator against the real API Platform
  * MCP tools ({@see TestTools}), the scope resolver tagged by
- * autoconfiguration, the admin routes, the seed command and every kernel
- * variant compiling.
+ * autoconfiguration, the admin routes, the seed command and its console
+ * twins of the resource, and every kernel variant compiling.
  */
 final class BundleWiringTest extends KernelTestCase
 {
@@ -74,6 +74,15 @@ final class BundleWiringTest extends KernelTestCase
         $application = new Application(self::bootKernel());
 
         self::assertTrue($application->has('mcp-endpoint:seed'));
+    }
+
+    public function testConsoleTwinsOfTheResourceAreRegistered(): void
+    {
+        $application = new Application(self::bootKernel());
+
+        foreach (['mcp-endpoint:list', 'mcp-endpoint:show', 'mcp-endpoint:delete'] as $name) {
+            self::assertTrue($application->has($name), $name);
+        }
     }
 
     /**
