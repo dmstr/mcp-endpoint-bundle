@@ -14,7 +14,7 @@ The bundle provides the entity with its admin CRUD and validation, the ports an 
 - API Platform `^4.4.8` with its MCP layer enabled (`symfony/object-mapper`, installed as a dependency); 4.4.8 is the first 4.4 release that supports `mcp/sdk` 0.9
 - `mcp/sdk` `^0.9` and `symfony/mcp-bundle` `^0.15`. Both are experimental, so upgrades stay deliberate: the controller repeats `McpController::handle()` of `symfony/mcp-bundle` and has to be compared on every upgrade. `mcp/sdk` 0.10 splits namespaces and is not supported yet.
 - A PSR-17 implementation such as `nyholm/psr7`: `symfony/mcp-bundle` discovers the PSR-17 factories of the HTTP transport at runtime
-- `gedmo/doctrine-extensions` (the entity is `Loggable`; changes are audited when the application registers a loggable listener, for example through `dmstr/doctrine-audit-log-bundle`) and [`dmstr/openapi-json-schema-bundle`](https://github.com/dmstr/openapi-json-schema-bundle) `^0.5` (schemas of the JSON fields in the OpenAPI document), both installed as dependencies
+- `gedmo/doctrine-extensions` (the entity is `Loggable`; changes are audited when the application registers a loggable listener, for example through `dmstr/doctrine-audit-log-bundle`) and [`dmstr/openapi-json-schema-bundle`](https://github.com/dmstr/openapi-json-schema-bundle) `^0.7.0` (schemas of the JSON fields in the OpenAPI document), both installed as dependencies
 - A security voter for the bundle's permissions, see [Permissions](#permissions)
 
 ## Installation
