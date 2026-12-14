@@ -4,6 +4,18 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [Unreleased]
+
+### Changed
+
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, console commands, scope, extension points, permissions, architecture, migrations, development).
+- The documentation states that the bundle stores and validates `retrieval` but applies no policy defaults: a search tool falls back to `McpEndpointPolicyInterface` for unset keys. The README named `dmstr/openapi-json-schema-bundle` ^0.5; `composer.json` allows `^0.5 || ^0.6`, and the docs no longer repeat the range.
+- The package description names the console commands `mcp-endpoint:list`, `show` and `delete` next to the seed command.
+
+### Added
+
+- `docs/permissions.md` with the voter contract and a minimal voter, and `docs/development.md` with the test kernel variants.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
@@ -39,4 +51,7 @@ Initial public release.
 - Licence: MIT.
 - PHP >= 8.5, Symfony 7.4, `mcp/sdk` ^0.9, `symfony/mcp-bundle` ^0.15, `api-platform/core` >=4.4.8 (^4.4.8), Doctrine ORM 3, Doctrine DBAL 3, PostgreSQL.
 
+[Unreleased]: https://github.com/dmstr/mcp-endpoint-bundle/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/dmstr/mcp-endpoint-bundle/compare/0.1.1...0.2.0
+[0.1.1]: https://github.com/dmstr/mcp-endpoint-bundle/compare/0.1.0...0.1.1
 [0.1.0]: https://github.com/dmstr/mcp-endpoint-bundle/releases/tag/0.1.0
