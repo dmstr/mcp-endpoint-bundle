@@ -46,4 +46,6 @@ The GitHub Action `.github/workflows/tests.yml` runs `composer validate --strict
 
 `mcp/sdk` and `symfony/mcp-bundle` are experimental, so upgrades stay deliberate. `McpEndpointController` repeats `McpController::handle()` of `symfony/mcp-bundle` (0.15.0) and has to be compared on every upgrade of that package. `mcp/sdk` 0.10 splits namespaces and is not supported yet.
 
+`api-platform/core` 4.4.8 is the first 4.4 release that supports `mcp/sdk` 0.9, hence the lower bound `^4.4.8`. Its MCP layer needs `symfony/object-mapper`, which the bundle installs as a dependency.
+
 See also: [architecture.md](architecture.md), [permissions.md](permissions.md)

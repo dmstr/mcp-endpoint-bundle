@@ -10,7 +10,7 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 
 - README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, console commands, scope, extension points, permissions, architecture, migrations, development).
 - The documentation states that the bundle stores and validates `retrieval` but applies no policy defaults: a search tool falls back to `McpEndpointPolicyInterface` for unset keys. The README named `dmstr/openapi-json-schema-bundle` ^0.5; `composer.json` allows `^0.5 || ^0.6`, and the docs no longer repeat the range.
-- The package description names the console commands `mcp-endpoint:list`, `show` and `delete` next to the seed command.
+- The package description mentions the list, show and delete commands next to the idempotent seed command.
 
 ### Added
 

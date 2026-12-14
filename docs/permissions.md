@@ -8,7 +8,7 @@ Every check is a permission attribute with `is_granted()` (subject `null`), not 
 
 | Permission | Constant on `Dmstr\McpEndpoint\Security\McpEndpointPermissions` | Operations |
 |---|---|---|
-| `mcpendpoint:endpoint:manage` | `ENDPOINT_MANAGE` | every operation of `/admin/mcp_endpoints` |
+| `mcpendpoint:endpoint:manage` | `ENDPOINT_MANAGE` | every operation of `/api/admin/mcp_endpoints` |
 | `mcpendpoint:endpoint:use` | `ENDPOINT_USE` | `/mcp/{slug}` of every endpoint whose `requiredPermission` is the default |
 
 An endpoint may require any other permission of the application in `requiredPermission`; the controller checks it before the MCP transport runs. The application declares such permissions the same way as the bundle below. The console commands check no permission.

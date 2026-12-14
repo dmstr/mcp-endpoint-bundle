@@ -71,7 +71,7 @@ The application needs a security voter that decides these attributes. Without on
 
 ```bash
 # Create or update the endpoint /mcp/docs with two read-only tools
-php bin/console mcp-endpoint:seed docs --tools=search_documents,get_document --max-k=10
+php bin/console mcp-endpoint:seed docs --tools=search_documents,get_document --scope-collections=handbook --max-k=10
 php bin/console mcp-endpoint:list
 
 # Connect an MCP client, e.g. Claude Code
