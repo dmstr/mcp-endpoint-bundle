@@ -1,6 +1,6 @@
 {
     "name": "dmstr/mcp-endpoint-bundle",
-    "description": "Symfony bundle for MCP endpoint profiles: the `McpEndpoint` entity (slug, tool allowlist, read-only flag, required permission, scope, retrieval limits) with admin CRUD for API Platform, validation against the API Platform MCP tools, pluggable scope resolvers, a policy port for application-wide defaults, request-time enforcement per `/mcp/{slug}` and an idempotent seed command.",
+    "description": "Symfony bundle for MCP endpoint profiles: the `McpEndpoint` entity (slug, tool allowlist, read-only flag, required permission, scope, retrieval limits) with admin CRUD for API Platform, validation against the API Platform MCP tools, pluggable scope resolvers, a policy port for application-wide defaults, request-time enforcement per `/mcp/{slug}`, an idempotent seed command and console commands to list, show and delete endpoints.",
     "type": "symfony-bundle",
     "license": "MIT",
     "keywords": [
