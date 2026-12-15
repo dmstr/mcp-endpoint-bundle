@@ -8,7 +8,7 @@ MCP endpoint profiles for Symfony applications that publish API Platform `McpToo
 
 ## Installation
 
-Requirements: PHP >= 8.5, Symfony 7.4 with SecurityBundle, API Platform >= 4.4.8 with its MCP layer, `symfony/mcp-bundle` ^0.15 and `mcp/sdk` ^0.9 (both experimental), a PSR-17 implementation such as `nyholm/psr7`, Doctrine ORM 3 with DBAL 3 and DoctrineMigrationsBundle, PostgreSQL, [dmstr/openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle), and a security voter for the bundle's permissions.
+Requirements: PHP >= 8.5, Symfony 7.4 with SecurityBundle, API Platform >= 4.4.8 with its MCP layer, `symfony/mcp-bundle` ^0.15 and `mcp/sdk` ^0.9 (both experimental), a PSR-17 implementation such as `nyholm/psr7`, Doctrine ORM 3 with DBAL 3 and DoctrineMigrationsBundle, PostgreSQL, [dmstr/openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) ^0.7.0, and a security voter for the bundle's permissions.
 
 ```bash
 composer require dmstr/mcp-endpoint-bundle nyholm/psr7
